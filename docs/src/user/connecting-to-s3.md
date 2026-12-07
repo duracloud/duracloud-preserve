@@ -68,16 +68,14 @@ Cyberduck documentation for setting up new connections via bookmarks:\
 
 ### Step-by-step Instructions for DuraCloud Preserve
 
-1. On the toolbar click "Bookmark" -> "New Bookmark" 
+- On the toolbar click "Bookmark" -> "New Bookmark" 
+  - ![Cyberduck New Bookmark through toolbar](images/new-bookmark.png)
 
-![Cyberduck New Bookmark through toolbar](images/new-bookmark.png)
-
-or click "Actions" -> "New Bookmark"
-![Cyberduck Setting UpConnection](images/cyberduck_setting_up_connection.png)
-
-2. Change dropdown menu to **Amazon S3**
-3. Type in provided Access Key ID and Secret Access Key
-4. Click **Connect**
+- or click "Actions" -> "New Bookmark"
+  - ![Cyberduck Setting UpConnection](images/cyberduck_setting_up_connection.png)
+- Change dropdown menu to **Amazon S3**
+- Type in provided Access Key ID and Secret Access Key
+- Click **Connect**
 
 > [!TIP]
 >

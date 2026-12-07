@@ -63,17 +63,19 @@ aws configure --profile dcp
 
 ## Cyberduck Documentation
 
-Cyberduck documentation for setting up new connections:\
-<https://docs.cyberduck.io/cyberduck/connection/>
+Cyberduck documentation for setting up new connections via bookmarks:\
+<https://docs.cyberduck.io/cyberduck/bookmarks/#add-new-bookmark>
 
 ### Step-by-step Instructions for DuraCloud Preserve
 
-1. File → Open Connection\
-2. Change dropdown menu to **Amazon S3**
-3. Type in provided Access Key ID and Secret Access Key\
-4. Click **Connect**
+- On the toolbar click "Bookmark" -> "New Bookmark" 
+  - ![Cyberduck New Bookmark through toolbar](images/new-bookmark.png)
 
-![Cyberduck Setting UpConnection](images/cyberduck_setting_up_connection.png)
+- or click "Actions" -> "New Bookmark"
+  - ![Cyberduck Setting UpConnection](images/cyberduck_setting_up_connection.png)
+- Change dropdown menu to **Amazon S3**
+- Type in provided Access Key ID and Secret Access Key
+- Click **Connect**
 
 > [!TIP]
 >

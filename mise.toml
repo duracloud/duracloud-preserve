@@ -176,12 +176,9 @@ run = 'node scripts/job-status.mjs --bucket={{ usage.bucket }} --profile={{ usag
 description = "Lint and format-check the task scripts with Biome"
 run = 'biome check scripts'
 
-[tasks.lint-fix]
+[tasks."lint:fix"]
 description = "Apply Biome lint and format fixes to the task scripts and format Terraform"
-run = [
-  'biome check --write scripts',
-  'terraform fmt -recursive',
-]
+run = ['biome check --write scripts', 'terraform fmt -recursive']
 
 [tasks.locals]
 description = "Generate _locals.tf from Rust constants"

@@ -134,7 +134,16 @@ module "users" {
 }
 ```
 
-The module stores each user's access key in SSM Parameter Store at `/iam/access_key/<username>` and the secret key as a SecureString at `/iam/secret_key/<username>`. An administrator can retrieve and deliver these credentials to the user for [Connecting to S3](../user/connecting-to-s3.md).
+The module creates the IAM user, its group memberships and bucket policy, and (when SFTPGo is enabled) the SFTPGo account. It does **not** create access keys, because Terraform would store the secret in plaintext in state. After the apply, create a key for the user, store the access key in SSM Parameter Store at `/iam/access_key/<username>` and the secret key as a SecureString at `/iam/secret_key/<username>`, then run [sync-users](../technical/sync-users.md) so SFTPGo picks it up:
+
+```bash
+read -r ACCESS_KEY SECRET_KEY < <(aws iam create-access-key --user-name <username> \
+  --query 'AccessKey.[AccessKeyId,SecretAccessKey]' --output text)
+aws ssm put-parameter --name /iam/access_key/<username> --type String --value "$ACCESS_KEY" --overwrite
+aws ssm put-parameter --name /iam/secret_key/<username> --type SecureString --value "$SECRET_KEY" --overwrite
+```
+
+Rotate a key the same way: delete the old key (`aws iam delete-access-key`), create a new one, overwrite both parameters and run sync-users. An administrator can retrieve and deliver these credentials to the user for [Connecting to S3](../user/connecting-to-s3.md).
 
 ## Apply and check
 

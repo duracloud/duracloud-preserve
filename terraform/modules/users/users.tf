@@ -57,15 +57,13 @@ resource "aws_iam_user" "user" {
 
   name = each.key
 
+  # Access keys are created outside Terraform (see the removed blocks below), so
+  # delete them with the user rather than failing with DeleteConflict.
+  force_destroy = true
+
   tags = {
     Email = each.value.email
   }
-}
-
-resource "aws_iam_access_key" "user" {
-  for_each = local.users
-
-  user = aws_iam_user.user[each.key].name
 }
 
 resource "aws_iam_user_group_membership" "user" {
@@ -75,22 +73,34 @@ resource "aws_iam_user_group_membership" "user" {
   groups = [data.aws_iam_group.user[each.key].group_name]
 }
 
-resource "aws_ssm_parameter" "access_key" {
-  for_each = local.users
+# Access keys and their SSM parameters (/iam/access_key/<user>,
+# /iam/secret_key/<user>) are not managed by Terraform: a key's secret would be
+# stored in plaintext in state. Create and rotate keys outside Terraform, write
+# them to these parameters and run sync-users (see docs/src/deploy/README.md).
+# These blocks drop previously managed keys and parameters from state without
+# deleting them in AWS.
+removed {
+  from = aws_iam_access_key.user
 
-  name        = "${local.user_access_key_namespace}${each.key}"
-  description = "Access key for IAM user ${each.key}"
-  type        = "String"
-  value       = aws_iam_access_key.user[each.key].id
+  lifecycle {
+    destroy = false
+  }
 }
 
-resource "aws_ssm_parameter" "secret_key" {
-  for_each = local.users
+removed {
+  from = aws_ssm_parameter.access_key
 
-  name        = "${local.user_secret_key_namespace}${each.key}"
-  description = "Secret key for IAM user ${each.key}"
-  type        = "SecureString"
-  value       = aws_iam_access_key.user[each.key].secret
+  lifecycle {
+    destroy = false
+  }
+}
+
+removed {
+  from = aws_ssm_parameter.secret_key
+
+  lifecycle {
+    destroy = false
+  }
 }
 
 data "aws_iam_policy_document" "s3_access" {

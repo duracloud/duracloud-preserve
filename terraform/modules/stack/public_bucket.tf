@@ -234,6 +234,7 @@ resource "aws_s3_bucket_replication_configuration" "public" {
   depends_on = [
     aws_s3_bucket_versioning.public,
     aws_s3_bucket_versioning.public_repl,
+    aws_iam_role_policy.replication,
   ]
 }
 
@@ -260,6 +261,9 @@ resource "aws_s3_object" "not_found" {
 
     The requested file was not found. Please check the URL and try again.
   TEXT
+
+  # Upload only after replication is configured, so the object is replicated to the -repl bucket.
+  depends_on = [aws_s3_bucket_replication_configuration.public]
 }
 
 # Preserve existing resources when enabling conditional public bucket creation.
